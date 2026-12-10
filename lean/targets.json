@@ -24,6 +24,30 @@
           "value": "这确定了定理 3.1(2) 在 $r\\in(0,1)$ 上所给归一化余项递减判据的最优阈值 $\\lambda\\ge 2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The products at k = 0 are empty and the sum includes both zero and n. The right endpoint a = 1/2 is included. The approach to zero through positive parameters stays in the interval eventually.",
+        "correspondence": {
+          "conclusion": "For each positive order the real number two is an upper bound of the exponent image and lies below or equals every real upper bound of that image.",
+          "correspondence": "The products over Finset.range k implement the rising factorials, and the sum over Finset.range (n + 1) includes every source index. The real quotient and IsLUB of its image implement the requested value.",
+          "definitions": "Page 1 defines the rising factorial, equation (3.2) defines the coefficient and equation (3.6) defines the quotient. Taking the real derivative of the finite weighted sum gives the weighted coefficient derivatives in its numerator.",
+          "hypotheses": "The paper defines its natural numbers to be positive. Lean implements this with 0 < n on a natural-number binder. Lemma 3.2(4) takes real a greater than zero and at most one half.",
+          "reviewer": "site-review-WrbDjcSeCoY5i5cIFIODJ8NxMYKLjJd0f9r7Qs0ZYzU",
+          "scope": "The source asks the positive-order elliptic remainder question in 3.5(2) and settles zero order in Lemma 3.2(4). The separately posed digamma value in 3.5(1) has its own definition and parameter domain.",
+          "source_statement": "Page 21, Open problem 3.5(2) and Remark 3.4, ask for the value of the supremum in Lemma 3.2(4) for each positive truncation order."
+        },
+        "dependencies": "The frozen target uses Mathlib real calculus, finite products and sums, natural factorials and the least-upper-bound predicate. The proof adapter imports the separately pinned TrureTuring proof.",
+        "domains": "The truncation, coefficient and product indices are natural numbers. The parameter a, the quotient and its least upper bound are real.",
+        "evidence": {
+          "audit_sha256": "9292ac8750c225aa6d19e3d5ed2a4601fcec60f22b14076bd85f5083ab4e2670",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5efe1b5c956120735c29b20232bc0ed5d08d5053e35dfddcb837f776c490d5a"
+        },
+        "nonvacuity": "The positive order n = 1 exists, the parameter image contains the value at a = 1/2, and the pinned denominator_pos statement applies throughout the parameter interval.",
+        "preparer": "site-publication-c93f88ad9317f3d9b479df0282fb29aa2077bad4",
+        "reviewer": "site-review-WrbDjcSeCoY5i5cIFIODJ8NxMYKLjJd0f9r7Qs0ZYzU",
+        "source_sha256": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75",
+        "target_digest": "b247c430a7f6d538561f07eb0ed99fd8400330f6ae08a49e2e6aaf60588df7e5"
+      },
       "source": {
         "authors": [
           "Qi Bao",
@@ -36,7 +60,7 @@
         "revision": "c93f88ad9317f3d9b479df0282fb29aa2077bad4",
         "sha256": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b247c430a7f6d538561f07eb0ed99fd8400330f6ae08a49e2e6aaf60588df7e5"
     }
   }
