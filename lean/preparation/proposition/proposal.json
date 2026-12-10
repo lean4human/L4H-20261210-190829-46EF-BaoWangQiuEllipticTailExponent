@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad",
+      "id": "coefficient",
+      "lean_fragment": "noncomputable def BaoWangQiuEllipticTail.g6 (k : ℕ) (a : ℝ) : ℝ :=\n  a * (∏ j ∈ Finset.range k, (a + j)) * (∏ j ∈ Finset.range k, (1 - a + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.",
+      "id": "truncation",
+      "lean_fragment": "noncomputable def BaoWangQiuEllipticTail.S (n : ℕ) (a : ℝ) : ℝ :=\n  ∑ k ∈ Finset.range (n + 1),\n    BaoWangQiuEllipticTail.g6 k a / ((k + 1 : ℝ) * (Nat.factorial k : ℝ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product equals $1$. For $a\\in(0,\\tfrac{1}{2}]$, the paper's parameter exponent is\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\nHere $S_n'(a)$ denotes the derivative with respect to $a$. Let",
+      "id": "exponent",
+      "lean_fragment": "noncomputable def BaoWangQiuEllipticTail.lambda10 (n : ℕ) (a : ℝ) : ℝ :=\n  a / (1 - a) *\n    ((Real.sin (Real.pi * a) + Real.pi * (1 - a) * Real.cos (Real.pi * a) -\n        Real.pi * (1 - a) ^ 2 * deriv (BaoWangQiuEllipticTail.S n) a) /\n      (Real.sin (Real.pi * a) - Real.pi * (1 - a) * BaoWangQiuEllipticTail.S n a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The truncation index is a positive integer $n\\ge 1$. The supremum ranges over real $a$ with $0<a\\le \\tfrac{1}{2}$.",
+      "id": "domain",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n → IsLUB (BaoWangQiuEllipticTail.lambda10 n '' Set.Ioc 0 (1 / 2)) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\nOpen problem 3.5(2) asks for $\\bar\\lambda_{10}(n)$ for each positive integer $n$. Prove that $\\bar\\lambda_{10}(n)=2$ for every such $n$.",
+      "id": "least-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → IsLUB (BaoWangQiuEllipticTail.lambda10 n '' Set.Ioc 0 (1 / 2)) 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c93f88ad9317f3d9b479df0282fb29aa2077bad4",
+  "reading": {
+    "en": {
+      "contribution": "For each positive truncation order, the target determines the least upper bound of the values of the exponent from equation (3.6) on the real parameter interval open at zero and closed at one half. The exact value is two.",
+      "credit": "Qi Bao, Miao-Kun Wang and Song-Liang Qiu posed Open problem 3.5(2) in arXiv:2112.13993v1 and established the zero-order value in Lemma 3.2(4). The fixed TrureTuring declaration D5.S3.Analytic.EllipticTailExponent.Result.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the value for all natural orders.",
+      "motivation": "The joint derivative criterion in Theorem 3.1(2) uses this supremum as the sharp threshold for decrease of the normalized elliptic remainder over the full modulus interval.",
+      "statement": "Let $n$ be a positive integer and $a$ a real parameter. Define\n\n$$\n(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad\nS_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.\n$$\n\nThe empty product equals $1$. For $a\\in(0,\\tfrac{1}{2}]$, the paper's parameter exponent is\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\nHere $S_n'(a)$ denotes the derivative with respect to $a$. Let\n\n$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\nOpen problem 3.5(2) asks for $\\bar\\lambda_{10}(n)$ for each positive integer $n$. Prove that $\\bar\\lambda_{10}(n)=2$ for every such $n$.",
+      "title": "Bao–Wang–Qiu Open Problem 3.5(2) on the elliptic integral remainder exponent"
+    },
+    "zh": {
+      "contribution": "对每个正整数截断阶，冻结命题断言公式 (3.6) 定义的实参数指数在左端为零、右端为二分之一的左开右闭区间上的最小上界恰为二。",
+      "credit": "Qi Bao、Miao-Kun Wang 与 Song-Liang Qiu 在 arXiv:2112.13993v1 的开放问题 3.5(2) 中提出此问，并在引理 3.2(4) 给出零阶值。TrureTuring 的固定声明 D5.S3.Analytic.EllipticTailExponent.Result.result 在提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 证明了所有自然数阶的同一上确界。",
+      "motivation": "定理 3.1(2) 将这一上确界用于椭圆积分归一化余项的递减判据，给出整个模区间上的统一最优阈值。",
+      "statement": "设 $n$ 为正整数，$a$ 为实参数。定义\n\n$$\n(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad\nS_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.\n$$\n\n空积等于 $1$。对 $a\\in(0,\\tfrac{1}{2}]$，论文中的参数指数为\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\n其中 $S_n'(a)$ 表示对 $a$ 求导。令\n\n$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\n开放问题 3.5(2) 要求确定每个正整数 $n$ 对应的 $\\bar\\lambda_{10}(n)$。证明对每个这样的 $n$ 都有 $\\bar\\lambda_{10}(n)=2$。",
+      "title": "Bao、Wang 与 Qiu 关于椭圆积分余项参数指数上确界的开放问题 3.5(2)"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190829-46EF-BaoWangQiuEllipticTailExponent",
+  "review_scope": {
+    "boundary_cases": "The products at k = 0 are empty and the sum includes both zero and n. The right endpoint a = 1/2 is included. The approach to zero through positive parameters stays in the interval eventually.",
+    "correspondence": {
+      "conclusion": "For each positive order the real number two is an upper bound of the exponent image and lies below or equals every real upper bound of that image.",
+      "correspondence": "The products over Finset.range k implement the rising factorials, and the sum over Finset.range (n + 1) includes every source index. The real quotient and IsLUB of its image implement the requested value.",
+      "definitions": "Page 1 defines the rising factorial, equation (3.2) defines the coefficient and equation (3.6) defines the quotient. Taking the real derivative of the finite weighted sum gives the weighted coefficient derivatives in its numerator.",
+      "hypotheses": "The paper defines its natural numbers to be positive. Lean implements this with 0 < n on a natural-number binder. Lemma 3.2(4) takes real a greater than zero and at most one half.",
+      "reviewer": "site-review-WrbDjcSeCoY5i5cIFIODJ8NxMYKLjJd0f9r7Qs0ZYzU",
+      "scope": "The source asks the positive-order elliptic remainder question in 3.5(2) and settles zero order in Lemma 3.2(4). The separately posed digamma value in 3.5(1) has its own definition and parameter domain.",
+      "source_statement": "Page 21, Open problem 3.5(2) and Remark 3.4, ask for the value of the supremum in Lemma 3.2(4) for each positive truncation order."
+    },
+    "dependencies": "The frozen target uses Mathlib real calculus, finite products and sums, natural factorials and the least-upper-bound predicate. The proof adapter imports the separately pinned TrureTuring proof.",
+    "domains": "The truncation, coefficient and product indices are natural numbers. The parameter a, the quotient and its least upper bound are real.",
+    "nonvacuity": "The positive order n = 1 exists, the parameter image contains the value at a = 1/2, and the pinned denominator_pos statement applies throughout the parameter interval.",
+    "preparer": "site-publication-c93f88ad9317f3d9b479df0282fb29aa2077bad4",
+    "reviewer": "site-review-WrbDjcSeCoY5i5cIFIODJ8NxMYKLjJd0f9r7Qs0ZYzU",
+    "source_sha256": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75",
+    "target_digest": "b247c430a7f6d538561f07eb0ed99fd8400330f6ae08a49e2e6aaf60588df7e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qi Bao",
+      "Miao-Kun Wang",
+      "Song-Liang Qiu"
+    ],
+    "locator": "§3, Open problem 3.5(2) and Remark 3.4, p. 21. The convention for positive integers and the Pochhammer symbol is on p. 1. Equations (3.2) and (3.6) on p. 15 define the coefficient and exponent. Lemma 3.2(4), pp. 16–17, defines the supremum and proves its value for zero truncation order.",
+    "path": "README.md",
+    "prior_credit": "Bao, Wang, and Qiu proved the value $2$ for $n=0$ in Lemma 3.2(4) and asked for the positive truncation orders in Open problem 3.5(2). The TrureTuring declaration D5.S3.Analytic.EllipticTailExponent.Result.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the value $2$ for every nonnegative truncation order.",
+    "revision": "c93f88ad9317f3d9b479df0282fb29aa2077bad4",
+    "sha256": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75"
+  },
+  "source_digest": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75",
+  "sources": {
+    "README.md": {
+      "sha256": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Topology.Order.IsLUB\n\nopen scoped BigOperators\n\n/-- The coefficient polynomial from equation (3.2). -/\nnoncomputable def BaoWangQiuEllipticTail.g6 (k : ℕ) (a : ℝ) : ℝ :=\n  a * (∏ j ∈ Finset.range k, (a + j)) * (∏ j ∈ Finset.range k, (1 - a + j))\n\n/-- The polynomial truncated after index n, inclusive. -/\nnoncomputable def BaoWangQiuEllipticTail.S (n : ℕ) (a : ℝ) : ℝ :=\n  ∑ k ∈ Finset.range (n + 1),\n    BaoWangQiuEllipticTail.g6 k a / ((k + 1 : ℝ) * (Nat.factorial k : ℝ) ^ 2)\n\n/-- The parameter exponent from equation (3.6). -/\nnoncomputable def BaoWangQiuEllipticTail.lambda10 (n : ℕ) (a : ℝ) : ℝ :=\n  a / (1 - a) *\n    ((Real.sin (Real.pi * a) + Real.pi * (1 - a) * Real.cos (Real.pi * a) -\n        Real.pi * (1 - a) ^ 2 * deriv (BaoWangQiuEllipticTail.S n) a) /\n      (Real.sin (Real.pi * a) - Real.pi * (1 - a) * BaoWangQiuEllipticTail.S n a))\n\n/-- Open problem 3.5(2) for positive truncation orders. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → IsLUB (BaoWangQiuEllipticTail.lambda10 n '' Set.Ioc 0 (1 / 2)) 2\n",
+    "state": "preparing",
+    "target_digest": "b247c430a7f6d538561f07eb0ed99fd8400330f6ae08a49e2e6aaf60588df7e5"
+  },
+  "target_id": "proposition"
+}

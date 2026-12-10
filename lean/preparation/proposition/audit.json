@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 0 both products are empty and have value one, leaving the coefficient equal to a.",
+      "clause": "coefficient",
+      "conclusion": "The Lean coefficient g6 k a has exactly the two factors and prefactor of the paper coefficient g_{6,k}(a).",
+      "definitions": "Equation (3.2) uses a prefactor a and a rising factorial with bases a and 1 − a, respectively.",
+      "dependencies": "Finset.range k and natural-to-real coercion give the two real finite products with the required indices.",
+      "hypotheses": "On the parameter interval a is positive and 1 − a is at least one half, so both bases meet the source convention.",
+      "nonvacuity": "Every admissible truncation has k = 0 as a summand, where its coefficient equals the positive parameter.",
+      "quantifiers": "For each natural k, both rising factorials run over the product indices j from zero up to k minus one.",
+      "scope_and_credit": "The rising factorial is specified on p. 1 and Qi Bao, Miao-Kun Wang and Song-Liang Qiu give the coefficient in (3.2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the scalar denominator equals one. Index n appears with its full factorial weight.",
+      "clause": "truncation",
+      "conclusion": "The auxiliary polynomial S n a equals the unprimed weighted sum used in the denominator of equation (3.6).",
+      "definitions": "Each real term divides g6 k a by the product of k + 1 and the square of the natural factorial of k.",
+      "dependencies": "This polynomial uses the already matched g6 coefficient, Mathlib natural factorial and a finite real sum.",
+      "hypotheses": "The summand denominator is positive for every natural k since both k + 1 and the factorial are positive.",
+      "nonvacuity": "The index set always contains zero and the scalar weights are defined for all indices of the sum.",
+      "quantifiers": "For every fixed positive n, the natural index k runs from zero through n because the upper bound of Finset.range is n + 1.",
+      "scope_and_credit": "The notation S names the finite sum in the original authors’ quotient in (3.6) and makes its truncation order explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition is used at a = 1/2 with positive denominators. Its right-hand behavior at a = 0 belongs to the bound argument.",
+      "clause": "exponent",
+      "conclusion": "The Lean quotient preserves the positive sine and cosine terms, the subtracted product π times (1 − a)² times the derivative, and the sine-minus-sum denominator of (3.6).",
+      "definitions": "The factor a/(1 − a) multiplies a quotient whose numerator uses the finite weighted coefficient derivatives via deriv (S n).",
+      "dependencies": "Ordinary real differentiation of the finite polynomial S supplies the primed sum. The two trigonometric functions use the argument πa.",
+      "hypotheses": "The factor 1 − a is at least one half. The fixed denominator_pos declaration gives positivity of the remaining denominator on the whole interval.",
+      "nonvacuity": "At a = 1/2 both denominators are positive by the interval and denominator_pos, and the same conditions hold at every admitted point.",
+      "quantifiers": "For each fixed truncation order, the quotient applies to each real a in the interval open at zero and closed at one half.",
+      "scope_and_credit": "The source quotient is equation (3.6) on p. 15. The explicit n in the manuscript and Lean names tracks the same order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-order guard excludes n = 0, and the parameter domain excludes zero and includes one half.",
+      "clause": "domain",
+      "conclusion": "The least upper bound is evaluated for the full real parameter image separately at each positive truncation order.",
+      "definitions": "Set.Ioc is the left-open, right-closed real interval, so the image includes precisely values from 0 < a ≤ 1/2.",
+      "dependencies": "The natural binder and the real argument type of lambda10 determine the index and parameter domains used by Mathlib.",
+      "hypotheses": "The guard 0 < n implements the positive integers of p. 1, and membership in Set.Ioc implements the parameter inequalities.",
+      "nonvacuity": "Order one satisfies the order guard, and a = 1/2 witnesses nonemptiness of the domain and of the value image.",
+      "quantifiers": "The outer binder quantifies over all natural n subject to 0 < n, and the inner exponent image uses all real a in the interval.",
+      "scope_and_credit": "The domain comes from the positive-integer notation on p. 1, Lemma 3.2(4) on p. 16 and the question on p. 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pinned strict bound holds also at a = 1/2, and the pinned right limit at zero allows two to be the least upper bound of the image.",
+      "clause": "least-upper-bound",
+      "conclusion": "The affirmative target gives the exact value two for every positive order requested in Open problem 3.5(2).",
+      "definitions": "IsLUB gives both membership of two among the upper bounds and the fact that every upper bound is at least two.",
+      "dependencies": "The claim uses Mathlib set image and IsLUB. The adapter applies the pinned result to the same order and definition.",
+      "hypotheses": "The order guard is 0 < n, and the image places the restriction 0 < a ≤ 1/2 on the values being compared.",
+      "nonvacuity": "The interval image has a value at a = 1/2. The fixed declarations give a strict upper bound throughout and a limiting value of two.",
+      "quantifiers": "With each positive truncation order held fixed, the least-upper-bound claim ranges over all values of the exponent at admissible real parameters.",
+      "scope_and_credit": "The authors asked for positive orders and established order zero. The pinned TrureTuring result proves the value for every natural order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5efe1b5c956120735c29b20232bc0ed5d08d5053e35dfddcb837f776c490d5a",
+  "repository": "lean4human/L4H-20261210-190829-46EF-BaoWangQiuEllipticTailExponent",
+  "reviewer_operation": "site-review-WrbDjcSeCoY5i5cIFIODJ8NxMYKLjJd0f9r7Qs0ZYzU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question asks for the value of the supremum in Lemma 3.2(4) at each positive order. The clauses follow its coefficient and factorial weights, finite truncation and differentiated quotient, exact quantifier and interval, and the least-upper-bound conclusion at value two. Lemma 3.2(4) separately establishes the zero-order value, and the paper poses the digamma value as Open problem 3.5(1).",
+  "source_digest": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75",
+  "target_id": "proposition"
+}
