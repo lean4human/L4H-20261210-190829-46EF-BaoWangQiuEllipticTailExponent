@@ -32,9 +32,9 @@
         ],
         "locator": "§3, Open problem 3.5(2) and Remark 3.4, p. 21. The convention for positive integers and the Pochhammer symbol is on p. 1. Equations (3.2) and (3.6) on p. 15 define the coefficient and exponent. Lemma 3.2(4), pp. 16–17, defines the supremum and proves its value for zero truncation order.",
         "path": "README.md",
-        "prior_credit": "Bao, Wang, and Qiu proved the value 2 for n = 0 in Lemma 3.2(4) and asked for the positive truncation orders in Open problem 3.5(2). The TrureTuring declaration D5.S3.Analytic.EllipticTailExponent.Result.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the value 2 for every nonnegative truncation order.",
-        "revision": "ab2f9ef1b583df7d0095bfe6dca1296100fa1823",
-        "sha256": "69224050addb254b043a3fbc6fb331d72eab6171d387e564469cff07ee2d040f"
+        "prior_credit": "Bao, Wang, and Qiu proved the value $2$ for $n=0$ in Lemma 3.2(4) and asked for the positive truncation orders in Open problem 3.5(2). The TrureTuring declaration D5.S3.Analytic.EllipticTailExponent.Result.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the value $2$ for every nonnegative truncation order.",
+        "revision": "c93f88ad9317f3d9b479df0282fb29aa2077bad4",
+        "sha256": "d46a25484ce40b2826efb47229125153c800bf72149f3ea425b56f1c36bade75"
       },
       "state": "preparing",
       "target_digest": "b247c430a7f6d538561f07eb0ed99fd8400330f6ae08a49e2e6aaf60588df7e5"
