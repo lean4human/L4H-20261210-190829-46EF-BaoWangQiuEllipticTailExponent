@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190829-46EF-BaoWangQiuEllipticTailExponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer and $a$ a real parameter. Define\n\n$$\n(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad\nS_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.\n$$\n\nThe empty product equals $1$. For $a\\in(0,\\tfrac{1}{2}]$, the paper's parameter exponent is\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\nHere $S_n'(a)$ denotes the derivative with respect to $a$. Let\n\n$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\nOpen problem 3.5(2) asks for $\\bar\\lambda_{10}(n)$ for each positive integer $n$. Prove that $\\bar\\lambda_{10}(n)=2$ for every such $n$.",
+          "title": "Bao–Wang–Qiu Open Problem 3.5(2) on the elliptic integral remainder exponent",
+          "value": "This determines the sharp threshold $\\lambda\\ge 2$ in the decreasing criterion for the normalized remainder in Theorem 3.1(2), with the parameter $r$ ranging over $(0,1)$."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数，$a$ 为实参数。定义\n\n$$\n(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad\nS_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.\n$$\n\n空积等于 $1$。对 $a\\in(0,\\tfrac{1}{2}]$，论文中的参数指数为\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\n其中 $S_n'(a)$ 表示对 $a$ 求导。令\n\n$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\n开放问题 3.5(2) 要求确定每个正整数 $n$ 对应的 $\\bar\\lambda_{10}(n)$。证明对每个这样的 $n$ 都有 $\\bar\\lambda_{10}(n)=2$。",
+          "title": "Bao、Wang 与 Qiu 关于椭圆积分余项参数指数上确界的开放问题 3.5(2)",
+          "value": "这确定了定理 3.1(2) 在 $r\\in(0,1)$ 上所给归一化余项递减判据的最优阈值 $\\lambda\\ge 2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Qi Bao",
+          "Miao-Kun Wang",
+          "Song-Liang Qiu"
+        ],
+        "locator": "§3, Open problem 3.5(2) and Remark 3.4, p. 21. The convention for positive integers and the Pochhammer symbol is on p. 1. Equations (3.2) and (3.6) on p. 15 define the coefficient and exponent. Lemma 3.2(4), pp. 16–17, defines the supremum and proves its value for zero truncation order.",
+        "path": "README.md",
+        "prior_credit": "Bao, Wang, and Qiu proved the value 2 for n = 0 in Lemma 3.2(4) and asked for the positive truncation orders in Open problem 3.5(2). The TrureTuring declaration D5.S3.Analytic.EllipticTailExponent.Result.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the value 2 for every nonnegative truncation order.",
+        "revision": "ab2f9ef1b583df7d0095bfe6dca1296100fa1823",
+        "sha256": "69224050addb254b043a3fbc6fb331d72eab6171d387e564469cff07ee2d040f"
+      },
+      "state": "preparing",
+      "target_digest": "b247c430a7f6d538561f07eb0ed99fd8400330f6ae08a49e2e6aaf60588df7e5"
+    }
+  }
 }
