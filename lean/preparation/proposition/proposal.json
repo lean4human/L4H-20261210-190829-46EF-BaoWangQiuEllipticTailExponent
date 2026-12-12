@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad",
+      "id": "coefficient",
+      "lean_fragment": "noncomputable def BaoWangQiuEllipticTail.g6 (k : ℕ) (a : ℝ) : ℝ :=\n  a * (∏ j ∈ Finset.range k, (a + j)) * (∏ j ∈ Finset.range k, (1 - a + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.",
+      "id": "truncation",
+      "lean_fragment": "noncomputable def BaoWangQiuEllipticTail.S (n : ℕ) (a : ℝ) : ℝ :=\n  ∑ k ∈ Finset.range (n + 1),\n    BaoWangQiuEllipticTail.g6 k a / ((k + 1 : ℝ) * (Nat.factorial k : ℝ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product equals $1$. For $a\\in(0,\\tfrac{1}{2}]$, the paper's parameter exponent is\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\nHere $S_n'(a)$ denotes the derivative with respect to $a$. Let",
+      "id": "exponent",
+      "lean_fragment": "noncomputable def BaoWangQiuEllipticTail.lambda10 (n : ℕ) (a : ℝ) : ℝ :=\n  a / (1 - a) *\n    ((Real.sin (Real.pi * a) + Real.pi * (1 - a) * Real.cos (Real.pi * a) -\n        Real.pi * (1 - a) ^ 2 * deriv (BaoWangQiuEllipticTail.S n) a) /\n      (Real.sin (Real.pi * a) - Real.pi * (1 - a) * BaoWangQiuEllipticTail.S n a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The truncation index is a positive integer $n\\ge 1$. The supremum ranges over real $a$ with $0<a\\le \\tfrac{1}{2}$.",
+      "id": "domain",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n → IsLUB (BaoWangQiuEllipticTail.lambda10 n '' Set.Ioc 0 (1 / 2)) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\nOpen problem 3.5(2) asks for $\\bar\\lambda_{10}(n)$ for each positive integer $n$. Prove that $\\bar\\lambda_{10}(n)=2$ for every such $n$.",
+      "id": "least-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → IsLUB (BaoWangQiuEllipticTail.lambda10 n '' Set.Ioc 0 (1 / 2)) 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-779fb84e4204659c04240e3a33be9156d4d85adc",
+  "reading": {
+    "en": {
+      "contribution": "For each positive integer truncation order, the frozen proposition states that the exponent from equation three point six has least upper bound two as the real parameter ranges from just above zero through one half.",
+      "credit": "Qi Bao, Miao-Kun Wang and Song-Liang Qiu posed part two of open problem three point five in the December 2021 preprint. They established the zero-order value in part four of lemma three point two. The TrureTuring formal proof establishes the value for every nonnegative integer truncation order.",
+      "motivation": "The paper uses the supremum of this parameter exponent to characterize the sharp uniform threshold for decrease of the normalized elliptic integral remainder over the open unit modulus interval.",
+      "statement": "Let $n$ be a positive integer and $a$ a real parameter. Define\n\n$$\n(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad\nS_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.\n$$\n\nThe empty product equals $1$. For $a\\in(0,\\tfrac{1}{2}]$, the paper's parameter exponent is\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\nHere $S_n'(a)$ denotes the derivative with respect to $a$. Let\n\n$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\nOpen problem 3.5(2) asks for $\\bar\\lambda_{10}(n)$ for each positive integer $n$. Prove that $\\bar\\lambda_{10}(n)=2$ for every such $n$.",
+      "title": "Bao–Wang–Qiu Open Problem 3.5(2) on the elliptic integral remainder exponent"
+    },
+    "zh": {
+      "contribution": "对每个正整数截断阶，冻结命题断言论文第三节第六个公式给出的指数在大于零且至多二分之一的实参数范围内的最小上界恰为二。",
+      "credit": "Qi Bao、Miao-Kun Wang 与 Song-Liang Qiu 在二〇二一年十二月版预印本的开放问题三点五第二问提出此问，并在引理三点二第四项证明零阶取值。TrureTuring 的形式化证明给出每个非负整数截断阶的同一上确界。",
+      "motivation": "原文用这一参数指数的上确界刻画归一化椭圆积分余项递减的统一最优阈值，模参数遍历零与一之间的开区间。",
+      "statement": "设 $n$ 为正整数，$a$ 为实参数。定义\n\n$$\n(x)_k=\\prod_{j=0}^{k-1}(x+j),\\qquad\ng_{6,k}(a)=a(a)_k(1-a)_k,\\qquad\nS_n(a)=\\sum_{k=0}^n\\frac{g_{6,k}(a)}{(k+1)(k!)^2}.\n$$\n\n空积等于 $1$。对 $a\\in(0,\\tfrac{1}{2}]$，论文中的参数指数为\n\n$$\n\\lambda_{10,n}(a)=\\frac{a}{1-a}\\,\n\\frac{\\sin(\\pi a)+\\pi(1-a)\\cos(\\pi a)-\\pi(1-a)^2 S_n'(a)}\n{\\sin(\\pi a)-\\pi(1-a)S_n(a)}.\n$$\n\n其中 $S_n'(a)$ 表示对 $a$ 求导。令\n\n$$\n\\bar\\lambda_{10}(n)=\\sup_{a\\in(0,\\tfrac{1}{2}]}\\lambda_{10,n}(a).\n$$\n\n开放问题 3.5(2) 要求确定每个正整数 $n$ 对应的 $\\bar\\lambda_{10}(n)$。证明对每个这样的 $n$ 都有 $\\bar\\lambda_{10}(n)=2$。",
+      "title": "Bao、Wang 与 Qiu 关于椭圆积分余项参数指数上确界的开放问题 3.5(2)"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190829-46EF-BaoWangQiuEllipticTailExponent",
+  "review_scope": {
+    "boundary_cases": "零指标的乘积取一，有限和计入首项与末项。实参数零作为右极限端点，二分之一属于定义域。零阶已由原作者单独处理。",
+    "correspondence": {
+      "conclusion": "对任意所给截断阶，二是指数值域的上界，且每个上界至少为二。这两个条件共同断言二是最小上界。",
+      "correspondence": "系数、有限和与指数商按论文原式翻译为三个定义。Lean 以实区间的像表示参数值域，以最小上界断言精确回答待求值。",
+      "definitions": "上升阶乘写成有限乘积。系数由实参数乘两个上升阶乘构成，带权系数和从零阶累加至截断阶。商式对这个有限多项式取实导数。",
+      "hypotheses": "截断阶是任意正整数。实参数大于零且至多二分之一，像集取遍整个左开右闭区间，允许右端点。",
+      "reviewer": "site-review-iYJ8JDD9KtxGwocQb9_tz-doLpd0FP3qaHsYB9EVIMg",
+      "scope": "审核覆盖原作者在第二问提出的所有正阶，并把论文已证的零阶以及独立的第一问保留在各自的原文坐标。",
+      "source_statement": "开放问题三点五第二问要求确定每个正整数截断阶对应的参数指数上确界。第二十一页的评注三点四重申了这一范围。"
+    },
+    "dependencies": "冻结文件使用 Mathlib 的有限积和、自然数阶乘、三角函数、实导数及集合最小上界。TrureTuring 的既有证明在适配器中引用。",
+    "domains": "乘积下标与截断阶均为自然数。正阶条件施加于截断阶，实参数属于左开右闭区间，系数、商和上界均取实值。",
+    "nonvacuity": "一是允许的截断阶，二分之一是每阶允许的实参数。固定上游分母正性声明覆盖全区间，并且所有阶乘权重的分母均为正。",
+    "preparer": "site-publication-779fb84e4204659c04240e3a33be9156d4d85adc",
+    "reviewer": "site-review-iYJ8JDD9KtxGwocQb9_tz-doLpd0FP3qaHsYB9EVIMg",
+    "source_sha256": "dbf1cceee694fc8a0ac7aa4daedbdc144d45e216bbefd5a17f7a8b02ee2dee6c",
+    "target_digest": "faf99ffce641b0305e9349c7d79617bceac297077b8e8e3e2fe29bfdc6fd07ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qi Bao",
+      "Miao-Kun Wang",
+      "Song-Liang Qiu"
+    ],
+    "locator": "§3, Open problem 3.5(2) and Remark 3.4, p. 21. The convention for positive integers and the Pochhammer symbol is on p. 1. Equations (3.2) and (3.6) on p. 15 define the coefficient and exponent. Lemma 3.2(4), pp. 16–17, defines the supremum and proves its value for zero truncation order.",
+    "path": "README.md",
+    "prior_credit": "Bao, Wang, and Qiu proved the value $2$ for $n=0$ in Lemma 3.2(4) and asked for the positive truncation orders in Open problem 3.5(2). The TrureTuring declaration D5.S3.Analytic.EllipticTailExponent.Result.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the value $2$ for every nonnegative truncation order.",
+    "revision": "779fb84e4204659c04240e3a33be9156d4d85adc",
+    "sha256": "dbf1cceee694fc8a0ac7aa4daedbdc144d45e216bbefd5a17f7a8b02ee2dee6c"
+  },
+  "source_digest": "dbf1cceee694fc8a0ac7aa4daedbdc144d45e216bbefd5a17f7a8b02ee2dee6c",
+  "sources": {
+    "README.md": {
+      "sha256": "dbf1cceee694fc8a0ac7aa4daedbdc144d45e216bbefd5a17f7a8b02ee2dee6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Topology.Order.IsLUB\n\nopen scoped BigOperators\n\n/-- The coefficient polynomial from equation (3.2). -/\nnoncomputable def BaoWangQiuEllipticTail.g6 (k : ℕ) (a : ℝ) : ℝ :=\n  a * (∏ j ∈ Finset.range k, (a + j)) * (∏ j ∈ Finset.range k, (1 - a + j))\n\n/-- The polynomial truncated after index n, inclusive. -/\nnoncomputable def BaoWangQiuEllipticTail.S (n : ℕ) (a : ℝ) : ℝ :=\n  ∑ k ∈ Finset.range (n + 1),\n    BaoWangQiuEllipticTail.g6 k a / ((k + 1 : ℝ) * (Nat.factorial k : ℝ) ^ 2)\n\n/-- The parameter exponent from equation (3.6). -/\nnoncomputable def BaoWangQiuEllipticTail.lambda10 (n : ℕ) (a : ℝ) : ℝ :=\n  a / (1 - a) *\n    ((Real.sin (Real.pi * a) + Real.pi * (1 - a) * Real.cos (Real.pi * a) -\n        Real.pi * (1 - a) ^ 2 * deriv (BaoWangQiuEllipticTail.S n) a) /\n      (Real.sin (Real.pi * a) - Real.pi * (1 - a) * BaoWangQiuEllipticTail.S n a))\n\n/-- Open problem 3.5(2) for positive truncation orders. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → IsLUB (BaoWangQiuEllipticTail.lambda10 n '' Set.Ioc 0 (1 / 2)) 2\n",
+    "state": "preparing",
+    "target_digest": "faf99ffce641b0305e9349c7d79617bceac297077b8e8e3e2fe29bfdc6fd07ca"
+  },
+  "target_id": "proposition"
+}
