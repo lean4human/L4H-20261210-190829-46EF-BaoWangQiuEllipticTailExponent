@@ -24,6 +24,30 @@
           "value": "这确定了定理 3.1(2) 在 $r\\in(0,1)$ 上所给归一化余项递减判据的最优阈值 $\\lambda\\ge 2$。"
         }
       },
+      "review": {
+        "boundary_cases": "零指标的乘积取一，有限和计入首项与末项。实参数零作为右极限端点，二分之一属于定义域。零阶已由原作者单独处理。",
+        "correspondence": {
+          "conclusion": "对任意所给截断阶，二是指数值域的上界，且每个上界至少为二。这两个条件共同断言二是最小上界。",
+          "correspondence": "系数、有限和与指数商按论文原式翻译为三个定义。Lean 以实区间的像表示参数值域，以最小上界断言精确回答待求值。",
+          "definitions": "上升阶乘写成有限乘积。系数由实参数乘两个上升阶乘构成，带权系数和从零阶累加至截断阶。商式对这个有限多项式取实导数。",
+          "hypotheses": "截断阶是任意正整数。实参数大于零且至多二分之一，像集取遍整个左开右闭区间，允许右端点。",
+          "reviewer": "site-review-iYJ8JDD9KtxGwocQb9_tz-doLpd0FP3qaHsYB9EVIMg",
+          "scope": "审核覆盖原作者在第二问提出的所有正阶，并把论文已证的零阶以及独立的第一问保留在各自的原文坐标。",
+          "source_statement": "开放问题三点五第二问要求确定每个正整数截断阶对应的参数指数上确界。第二十一页的评注三点四重申了这一范围。"
+        },
+        "dependencies": "冻结文件使用 Mathlib 的有限积和、自然数阶乘、三角函数、实导数及集合最小上界。TrureTuring 的既有证明在适配器中引用。",
+        "domains": "乘积下标与截断阶均为自然数。正阶条件施加于截断阶，实参数属于左开右闭区间，系数、商和上界均取实值。",
+        "evidence": {
+          "audit_sha256": "898ca298c456e7a80558b3fa85ce4692ced85b1aa8db9194e660473a821f7150",
+          "owner_pull_request": 2,
+          "proposal_sha256": "de1ee3b37913b3804e029df5c10807a3751a22d7f32a218d133fed035e1e8305"
+        },
+        "nonvacuity": "一是允许的截断阶，二分之一是每阶允许的实参数。固定上游分母正性声明覆盖全区间，并且所有阶乘权重的分母均为正。",
+        "preparer": "site-publication-779fb84e4204659c04240e3a33be9156d4d85adc",
+        "reviewer": "site-review-iYJ8JDD9KtxGwocQb9_tz-doLpd0FP3qaHsYB9EVIMg",
+        "source_sha256": "dbf1cceee694fc8a0ac7aa4daedbdc144d45e216bbefd5a17f7a8b02ee2dee6c",
+        "target_digest": "faf99ffce641b0305e9349c7d79617bceac297077b8e8e3e2fe29bfdc6fd07ca"
+      },
       "source": {
         "authors": [
           "Qi Bao",
@@ -36,7 +60,7 @@
         "revision": "779fb84e4204659c04240e3a33be9156d4d85adc",
         "sha256": "dbf1cceee694fc8a0ac7aa4daedbdc144d45e216bbefd5a17f7a8b02ee2dee6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "faf99ffce641b0305e9349c7d79617bceac297077b8e8e3e2fe29bfdc6fd07ca"
     }
   }
