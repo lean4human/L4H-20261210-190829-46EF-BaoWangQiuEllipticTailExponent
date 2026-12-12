@@ -42,7 +42,7 @@ Location: §3, Open problem 3.5(2) and Remark 3.4, p. 21. The convention for pos
 
 Bao, Wang, and Qiu proved the value $2$ for $n=0$ in Lemma 3.2(4) and asked for the positive truncation orders in Open problem 3.5(2). The TrureTuring declaration D5.S3.Analytic.EllipticTailExponent.Result.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the value $2$ for every nonnegative truncation order.
 
-Previous manuscript commit: `ab2f9ef1b583df7d0095bfe6dca1296100fa1823`
+Previous manuscript commit: `c93f88ad9317f3d9b479df0282fb29aa2077bad4`
 
 ## 中文题面
 
